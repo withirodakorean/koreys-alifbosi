@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 · Koreys alifbosi · @with_IrodaKorean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;--card:#fff;--ink:#1f2333;--muted:#6b7183;--line:#e2e5ee;
+  --c1:#2f6fd6;--c2:#6a4fbf;--c3:#178a7a;--accent:var(--c1);
+  --ok:#1f9d55;--okbg:#e6f6ec;--bad:#d64545;--badbg:#fdecec;--soft:#e9effb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+.ko{font-family:"Noto Sans KR","Nunito",sans-serif}
+header{background:var(--accent);color:#fff;padding:22px 16px 26px}
+header .in,main,footer{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.55rem;font-weight:800}
+header p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+.back{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;margin-bottom:10px}
+main{padding:18px 16px 10px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,30,60,.05)}
+.card h3{margin:0 0 2px;font-size:1.12rem}
+.card h2{margin:0 0 4px}
+.instr{color:var(--muted);font-style:italic;font-size:.86rem;margin-bottom:12px}
+.rule{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+label.nm{font-weight:800;display:block;margin-bottom:8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.unit{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit;border-left:8px solid var(--uc);position:relative}
+.unit .tag{color:var(--uc);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.unit h2{margin:2px 0 4px;font-size:1.3rem}
+.unit .topics{color:var(--muted);font-size:.92rem}
+.bar{height:7px;background:var(--line);border-radius:9px;margin:14px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--uc);border-radius:9px;transition:width .3s}
+.small{font-size:.82rem;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.tabs button{padding:9px 4px;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button .dot{color:var(--ok)}
+.tabs button.on .dot{color:#fff}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.flip{border:2px solid var(--line);border-radius:14px;background:#fff;min-height:86px;cursor:pointer;font:inherit;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink)}
+.flip .w{font-size:1.2rem;font-weight:700}
+.flip .r{font-size:.78rem;color:var(--muted)}
+.flip .t{font-size:.92rem;font-weight:700;color:var(--accent)}
+.flip.open{background:var(--soft);border-color:var(--accent)}
+.say{border:0;background:none;cursor:pointer;font-size:1rem;padding:2px 6px;border-radius:8px}
+.say:hover{background:var(--soft)}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.qn{color:var(--accent);font-weight:800;margin-right:6px}
+.gl{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:11px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.row input{flex:1 1 100px;min-width:0}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:11px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--line)}
+.fb{font-size:.88rem;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)} .fb.hint{color:var(--muted);font-weight:600}
+input.right{border-color:var(--ok);background:var(--okbg)} input.wrong{border-color:var(--bad);background:var(--badbg)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.match .col{display:flex;flex-direction:column;gap:9px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--accent);background:var(--soft)}
+.mi.done{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default}
+.mi.shake{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.text p{font-size:1.08rem;line-height:1.9;margin:0 0 12px}
+.gw{border:0;background:none;font:inherit;color:inherit;padding:0;border-bottom:2px dotted var(--accent);cursor:pointer;position:relative}
+.tip{display:inline-block;background:var(--ink);color:#fff;font-family:"Nunito",sans-serif;font-size:.8rem;border-radius:7px;padding:1px 7px;margin-left:4px;vertical-align:middle;line-height:1.5}
+.build{min-height:50px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:1.02rem;cursor:pointer;color:var(--ink)}
+.chip.used{visibility:hidden}
+.build .chip{background:var(--soft);border-color:var(--accent)}
+.clicktext{font-size:1.12rem;line-height:2.4}
+.cw{border:0;background:none;font:inherit;padding:2px 1px;margin:0;border-radius:6px;cursor:pointer;color:inherit}
+.cw.sel{background:#fff2c2}
+.cw.right{background:var(--okbg);color:var(--ok);font-weight:700}
+.cw.wrong{background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.cw.missed{outline:2px solid var(--bad)}
+.model{background:#fbfaf4;border-left:5px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:1.02rem;line-height:1.85}
+.model b{color:var(--accent);display:block;font-family:"Nunito",sans-serif}
+textarea{min-height:200px;resize:vertical;line-height:1.7}
+.checks{list-style:none;padding:0;margin:10px 0}
+.checks li{font-size:.92rem;margin:3px 0;color:var(--muted)}
+.checks li.ok{color:var(--ok);font-weight:700}
+.next{display:block;margin:4px auto 16px}
+.syl{border-collapse:separate;border-spacing:5px;margin:0 auto}.syl th{color:var(--accent);font-size:1.05rem;padding:4px}.sylb{border:2px solid var(--line);background:#fff;border-radius:10px;width:56px;height:58px;font:inherit;font-size:1.25rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);padding:0}.sylb .r{font-family:Nunito,sans-serif;font-size:.72rem;color:var(--accent);min-height:1em}.sylb.open{background:var(--soft);border-color:var(--accent)}@media(max-width:520px){.sylb{width:46px;height:52px;font-size:1.1rem}.syl{border-spacing:3px}}.sect{margin:22px 4px 10px;font-size:1.15rem}footer .author{font-weight:800;color:var(--ink);font-size:.92rem}.tg{color:var(--accent);font-weight:800;text-decoration:none}.hauthor{font-weight:700}.hauthor .tg{color:#fff;text-decoration:underline}footer{text-align:center;font-size:.82rem;color:var(--muted);padding:10px 16px 30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.copybox{margin-top:10px;display:none}
+.donebadge{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:520px){.row .btn{padding:9px 11px;font-size:.88rem}.tabs button{font-size:.78rem}header h1{font-size:1.3rem}.bank{grid-template-columns:repeat(2,1fr)}.text p{font-size:1.02rem}}
+.info p{margin:0 0 10px}.rl{display:flex;gap:10px;border-top:1px solid var(--line);padding:12px 0}.rl:first-of-type{border-top:0}
+.rn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ex{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:1.02rem;line-height:1.8}
+.formula{background:#fbfaf4;border-left:4px solid var(--accent);border-radius:8px;padding:6px 10px;margin:6px 0 0;font-weight:700}
+.gt{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.98rem}.gt th,.gt td{border:1px solid var(--line);padding:8px 10px;text-align:left}.gt th{background:var(--soft);color:var(--accent);white-space:nowrap}.gt small{color:var(--muted);font-weight:600;font-family:Nunito,sans-serif}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.92rem}.hw{margin:0;padding-left:20px}.hw li{margin:6px 0}
+.bravo{margin-top:14px;text-align:center;font-weight:800;color:var(--accent);font-size:1.05rem}.bravo .ko{font-size:1.3rem}
+.flip .w{font-size:1.5rem}.card.pdf{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:2px dashed var(--accent)}.card.pdf .pi{font-size:1.8rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ SOZLAMALAR ============ */
+const LEVEL = "Alifbo";
+const BOOK = "«한글 — Koreys alifbosi» darsligi asosida";
+const SUB = "한글 · 4 dars · Unlilar, undoshlar, 받침 va talaffuz qoidalari";
+const AUTHOR = "Tuzuvchi: Iroda Normatova";
+const TG = "with_IrodaKorean";
+const TEACHER = "";
+const PDF = "hangul-koreys-alifbosi.pdf";
+
+/* ============ TOPSHIRIQ YASOVCHILAR ============ */
+const parseBank=s=>s.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf("=");const r=x.slice(i+1).split("|");return[x.slice(0,i).trim(),r[0].trim(),r[1]?r[1].trim():null];});
+const B=(words)=>({type:"bank",title:"So‘zlar banki",instr:"So‘zni bosing – tarjimasi va o‘qilishi chiqadi.",words:parseBank(words)});
+const LB=(title,instr,words)=>({type:"bank",title,instr,words:parseBank(words)});
+const M=(title,rounds)=>({type:"match",title,instr:"Chap va o‘ng tomondagi mos juftlarni toping.",
+  rounds:rounds.map(r=>r.split(";").map(p=>{const i=p.indexOf("=");return[p.slice(0,i).trim(),p.slice(i+1).trim()];}))});
+const C=(title,instr,rule,items)=>({type:"mc",title,instr,rule,items:items.map(([q,gl,o])=>({q,gl,o:o.split("|")}))});
+const F=(title,instr,rule,items)=>({type:"fill",title,instr,rule,items:items.map(([q,a,gl])=>({q,gl,a:a.split("/")}))});
+const T=(items)=>({type:"tf",title:"To‘g‘ri yoki noto‘g‘ri?",instr:"Qoidalar bo‘yicha belgilang.",items:items.map(([q,a])=>({q,a:!!a}))});
+const INF=(title,html,instr)=>({type:"info",title,instr:instr||"",html});
+const R=(n,title,body,ex)=>`<div class="rl"><span class="rn">${n}</span><div><b>${title}</b><div>${body}</div>${ex?`<div class="ex ko">${ex}</div>`:""}</div></div>`;
+const HW=(items,end)=>INF("✍ Uyga vazifa",`<ol class="hw">${items.map(x=>`<li>${x}</li>`).join("")}</ol><div class="bravo"><span class="ko">수고하셨어요!</span><br>${end}</div>`);
+
+const U = [];
+
+/* ===== 1-DARS · 모음 ===== */
+U.push({label:"1-dars", tag:"1-dars · 모음", ko:"모음", uz:"Unli harflar", topics:"21 ta unli: 10 ta asosiy va 11 ta qo‘shma · yozilishi, talaffuzi, o‘qish va yozish mashqlari",
+vocab:[
+ INF("Unlilar haqida qoidalar",
+  `<p>Koreys tilida <b>40 ta harf</b> bor: <b>21 ta unli</b> (<span class="ko">모음</span>) va <b>19 ta undosh</b> (<span class="ko">자음</span>). Bu darsda unlilarni o‘rganamiz.</p>`+
+  R(1,"Unli yolg‘iz yozilmaydi","Unli harf hech qachon yakka turmaydi. Bo‘g‘in unli bilan boshlansa, oldiga o‘qilmaydigan <b class='ko'>ㅇ</b> qo‘yiladi.","ㅇ + ㅏ = 아 [a] &nbsp;·&nbsp; ㅇ + ㅜ = 우 [u]")+
+  R(2,"Yozish tartibi","Har bir chiziq <b>yuqoridan pastga</b> va <b>chapdan o‘ngga</b> qarab yoziladi. Avval <b class='ko'>ㅇ</b>, keyin unli yoziladi.")+
+  R(3,"Tik va yotiq unlilar","<b>Tik</b> unlilar (<span class='ko'>ㅏ ㅑ ㅓ ㅕ ㅣ ㅐ ㅔ</span>) <span class='ko'>ㅇ</span> ning <b>o‘ng tomoniga</b>, <b>yotiq</b> unlilar (<span class='ko'>ㅗ ㅛ ㅜ ㅠ ㅡ</span>) esa <b>tagiga</b> yoziladi.","아 (tik) &nbsp;·&nbsp; 오 (yotiq) &nbsp;·&nbsp; 와 (qo‘shma)")+
+  R(4,"Qisqa chiziqcha qoidasi","Qisqa chiziqcha bitta bo‘lsa — oddiy tovush, ikkita bo‘lsa — oldiga <b>“y”</b> qo‘shiladi.","ㅏ a → ㅑ ya &nbsp;·&nbsp; ㅓ o → ㅕ yo &nbsp;·&nbsp; ㅜ u → ㅠ yu")),
+ LB("Asosiy unlilar — 10 ta","Harfni bosing: ㅇ bilan yozilishi va talaffuzi chiqadi.","ㅏ=a|아; ㅑ=ya|야; ㅓ=o|어; ㅕ=yo|여; ㅗ=o‘|오; ㅛ=yo‘|요; ㅜ=u|우; ㅠ=yu|유; ㅡ=ы|으; ㅣ=i|이"),
+ LB("Qo‘shma unlilar — 11 ta","Harfni bosing: yozilishi, qaysi unlilardan tuzilgani va talaffuzi chiqadi.","ㅐ=e|애 · ㅏ+ㅣ; ㅒ=ye|얘 · ㅑ+ㅣ; ㅔ=e|에 · ㅓ+ㅣ; ㅖ=ye|예 · ㅕ+ㅣ; ㅘ=va|와 · ㅗ+ㅏ; ㅙ=ve|왜 · ㅗ+ㅐ; ㅚ=ve|외 · ㅗ+ㅣ; ㅝ=vo|워 · ㅜ+ㅓ; ㅞ=ve|웨 · ㅜ+ㅔ; ㅟ=vi|위 · ㅜ+ㅣ; ㅢ=ыi|의 · ㅡ+ㅣ"),
+ INF("Eslatma",`<p><b class='ko'>ㅓ</b> — og‘izni kengroq ochib aytiladigan “o”, <b class='ko'>ㅗ</b> — lablar cho‘chchaygan “o‘”. <b class='ko'>ㅡ</b> — lablar yoyilgan holda aytiladigan “ы” tovushi. <b class='ko'>ㅐ</b> va <b class='ko'>ㅔ</b> hozirgi talaffuzda deyarli bir xil eshitiladi.</p>`),
+ M("Harf va talaffuz",["ㅏ=a;ㅑ=ya;ㅓ=o;ㅕ=yo;ㅗ=o‘;ㅛ=yo‘","ㅜ=u;ㅠ=yu;ㅡ=ы;ㅣ=i;ㅐ=e;ㅖ=ye","ㅘ=va;ㅝ=vo;ㅟ=vi;ㅢ=ыi;ㅙ=ve"])
+],
+reading:[
+ B("아이=bola; 오이=bodring; 우유=sut; 여우=tulki; 이유=sabab; 아우=uka; 여유=bo‘sh vaqt; 우아=nafis; 오=besh; 이=ikki / tish; 예=ha (hurmatli); 왜?=nega?; 위=tepa, ust; 의외=kutilmagan"),
+ M("So‘z va tarjima",["아이=bola;오이=bodring;우유=sut;여우=tulki;이유=sabab;아우=uka","여유=bo‘sh vaqt;오=besh;예=ha (hurmatli);왜?=nega?;위=tepa, ust;의외=kutilmagan"]),
+ C("Qaysi unlilar bor?","So‘zni harflarga ajrating.","Masalan: <b class='ko'>여우</b> → ㅕ + ㅜ",[
+  ["여우","tulki","ㅕ + ㅜ|ㅓ + ㅜ|ㅕ + ㅠ"],["우유","sut","ㅜ + ㅠ|ㅠ + ㅜ|ㅗ + ㅛ"],["아이","bola","ㅏ + ㅣ|ㅑ + ㅣ|ㅓ + ㅣ"],["오이","bodring","ㅗ + ㅣ|ㅜ + ㅣ|ㅛ + ㅣ"],["이유","sabab","ㅣ + ㅠ|ㅣ + ㅜ|ㅡ + ㅠ"],["의외","kutilmagan","ㅢ + ㅚ|ㅟ + ㅚ|ㅢ + ㅙ"]])
+],
+grammar:[
+ C("Qo‘shma unli nimadan tuzilgan?","To‘g‘ri javobni tanlang.","",[
+  ["ㅘ","va","ㅗ + ㅏ|ㅜ + ㅓ|ㅗ + ㅣ"],["ㅝ","vo","ㅜ + ㅓ|ㅗ + ㅏ|ㅜ + ㅣ"],["ㅐ","e","ㅏ + ㅣ|ㅓ + ㅣ|ㅑ + ㅣ"],["ㅔ","e","ㅓ + ㅣ|ㅏ + ㅣ|ㅕ + ㅣ"],["ㅟ","vi","ㅜ + ㅣ|ㅗ + ㅣ|ㅡ + ㅣ"],["ㅢ","ыi","ㅡ + ㅣ|ㅜ + ㅣ|ㅣ + ㅡ"]]),
+ C("Qisqa chiziqcha qoidasi","Ikkinchi chiziqcha qo‘shilsa qaysi harf bo‘ladi?","Bitta chiziqcha — oddiy tovush, ikkita — oldiga <b>“y”</b> qo‘shiladi.",[
+  ["ㅏ (a) → ?","","ㅑ (ya)|ㅕ (yo)|ㅛ (yo‘)"],["ㅓ (o) → ?","","ㅕ (yo)|ㅑ (ya)|ㅠ (yu)"],["ㅗ (o‘) → ?","","ㅛ (yo‘)|ㅠ (yu)|ㅕ (yo)"],["ㅜ (u) → ?","","ㅠ (yu)|ㅛ (yo‘)|ㅑ (ya)"]]),
+ C("Tik yoki yotiq?","Unli ㅇ ning qayeriga yoziladi?","",[
+  ["ㅏ","","o‘ng tomoniga (tik)|tagiga (yotiq)"],["ㅗ","","tagiga (yotiq)|o‘ng tomoniga (tik)"],["ㅡ","","tagiga (yotiq)|o‘ng tomoniga (tik)"],["ㅣ","","o‘ng tomoniga (tik)|tagiga (yotiq)"],["ㅠ","","tagiga (yotiq)|o‘ng tomoniga (tik)"],["ㅔ","","o‘ng tomoniga (tik)|tagiga (yotiq)"]]),
+ F("Bo‘g‘inni yozing","Koreyscha klaviaturada yozing.","Unli oldiga o‘qilmaydigan <b class='ko'>ㅇ</b> qo‘yiladi: ㅇ + ㅏ = <b class='ko'>아</b>",[
+  ["ㅇ + ㅏ = …","아"],["ㅇ + ㅗ = …","오"],["ㅇ + ㅠ = …","유"],["ㅇ + ㅕ = …","여"],["ㅇ + ㅘ = …","와"],["ㅇ + ㅢ = …","의"]])
+],
+writing:[
+ T([["Unli harf bo‘g‘inda yolg‘iz yozilishi mumkin.",0],["Bo‘g‘in unli bilan boshlansa, oldiga ㅇ qo‘yiladi.",1],["ㅗ — yotiq unli, u ㅇ ning tagiga yoziladi.",1],["ㅑ ning qisqa chiziqchasi bitta.",0],["ㅐ va ㅔ hozir deyarli bir xil eshitiladi.",1]]),
+ HW(["21 ta unlini daftarga 5 martadan yozing va ovoz chiqarib o‘qing.","O‘qish mashqidagi so‘zlarni 3 martadan yozing.","Yozganlaringizni rasmga olib, guruhga yuboring."],"Barakalla, birinchi darsni tugatdingiz!")
+]});
+
+/* ===== 2-DARS · 자음 ===== */
+U.push({label:"2-dars", tag:"2-dars · 자음", ko:"자음", uz:"Undosh harflar", topics:"19 ta undosh: 14 ta asosiy va 5 ta qo‘sh · nomlari, talaffuzi, bo‘g‘in jadvali va mashqlar",
+vocab:[
+ INF("Undoshlar haqida qoidalar",
+  `<p>Koreys tilida <b>19 ta undosh</b> (<span class="ko">자음</span>) bor. Undosh unli bilan birga bo‘g‘in hosil qiladi.</p>`+
+  R(1,"Undosh + unli = bo‘g‘in","1-darsda <span class='ko'>ㅇ</span> o‘rnida turgan joyga endi boshqa undosh qo‘yamiz.","ㄴ + ㅏ = 나 &nbsp;·&nbsp; ㅁ + ㅗ = 모 &nbsp;·&nbsp; ㅎ + ㅣ = 히")+
+  R(2,"ㄱ ㄷ ㅂ ㅈ — ikki xil eshitiladi","So‘z boshida <b>jarangsiz</b> (k, t, p, ch), unlilar orasida <b>jarangli</b> (g, d, b, j) eshitiladi.","고기 [kogi] &nbsp;·&nbsp; 바다 [pada] &nbsp;·&nbsp; 자주 [chaju]")+
+  R(3,"ㄹ — “r” yoki “l”","Unlidan oldin <b>r</b>, bo‘g‘in oxirida <b>l</b> deb o‘qiladi.","다리 [tari] &nbsp;·&nbsp; 물 [mul]")+
+  R(4,"Uch guruh: oddiy · nafasli · tarang","Oddiylari yumshoq, nafaslilari kuchli havo bilan, taranglari havosiz va keskin aytiladi.",
+   "")+
+  `<div style="overflow-x:auto"><table class="gt ko"><tr><th></th><th>k</th><th>t</th><th>p</th><th>ch</th><th>s</th></tr><tr><th>Oddiy</th><td>ㄱ 가</td><td>ㄷ 다</td><td>ㅂ 바</td><td>ㅈ 자</td><td>ㅅ 사</td></tr><tr><th>Nafasli</th><td>ㅋ 카</td><td>ㅌ 타</td><td>ㅍ 파</td><td>ㅊ 차</td><td>—</td></tr><tr><th>Tarang</th><td>ㄲ 까</td><td>ㄸ 따</td><td>ㅃ 빠</td><td>ㅉ 짜</td><td>ㅆ 싸</td></tr></table></div>`),
+ LB("Asosiy undoshlar — 14 ta","Harfni bosing: nomi, talaffuzi va ㅏ bilan bo‘g‘ini chiqadi.","ㄱ=k / g · 가|기역; ㄴ=n · 나|니은; ㄷ=t / d · 다|디귿; ㄹ=r / l · 라|리을; ㅁ=m · 마|미음; ㅂ=p / b · 바|비읍; ㅅ=s · 사|시옷; ㅇ=– / ng · 아|이응; ㅈ=ch / j · 자|지읒; ㅊ=ch‘ · 차|치읓; ㅋ=kh · 카|키읔; ㅌ=th · 타|티읕; ㅍ=ph · 파|피읖; ㅎ=h · 하|히읗"),
+ LB("Qo‘sh (tarang) undoshlar — 5 ta","Nomi oldiga 쌍 (“juft”) so‘zi qo‘shiladi.","ㄲ=kk · 까|쌍기역; ㄸ=tt · 따|쌍디귿; ㅃ=pp · 빠|쌍비읍; ㅆ=ss · 싸|쌍시옷; ㅉ=jj · 짜|쌍지읒"),
+ {type:"table",title:"Bo‘g‘in jadvali",instr:"Chapdagi undoshni tepadagi unli bilan qo‘shing. Bo‘g‘inni bosing – o‘qilishi chiqadi.",
+  cols:["ㅏ","ㅓ","ㅗ","ㅜ","ㅡ","ㅣ"],vi:[0,4,8,13,18,20],vr:["a","o","o‘","u","ы","i"],
+  ci:{"ㄱ":0,"ㄴ":2,"ㄷ":3,"ㄹ":5,"ㅁ":6,"ㅂ":7,"ㅅ":9,"ㅇ":11,"ㅈ":12,"ㅊ":14,"ㅋ":15,"ㅌ":16,"ㅍ":17,"ㅎ":18},
+  rows:[["ㄱ","k"],["ㄴ","n"],["ㄷ","t"],["ㄹ","r"],["ㅁ","m"],["ㅂ","p"],["ㅅ","s"],["ㅇ",""],["ㅈ","ch"],["ㅊ","ch‘"],["ㅋ","kh"],["ㅌ","th"],["ㅍ","ph"],["ㅎ","h"]]},
+ M("Harf va nomi",["ㄱ=기역;ㄴ=니은;ㄷ=디귿;ㄹ=리을;ㅁ=미음;ㅂ=비읍;ㅅ=시옷","ㅇ=이응;ㅈ=지읒;ㅊ=치읓;ㅋ=키읔;ㅌ=티읕;ㅍ=피읖;ㅎ=히읗","ㄲ=쌍기역;ㄸ=쌍디귿;ㅃ=쌍비읍;ㅆ=쌍시옷;ㅉ=쌍지읒"])
+],
+reading:[
+ B("나무=daraxt; 바다=dengiz; 어머니=ona; 아버지=ota; 사과=olma; 포도=uzum; 의자=stul; 커피=qahva; 토끼=quyon; 고기=go‘sht; 모자=shapka; 치마=yubka; 다리=oyoq; 머리=bosh; 가수=qo‘shiqchi; 두부=tofu"),
+ M("So‘z va tarjima",["나무=daraxt;바다=dengiz;어머니=ona;아버지=ota;사과=olma;포도=uzum;의자=stul;커피=qahva","토끼=quyon;고기=go‘sht;모자=shapka;치마=yubka;다리=oyoq;머리=bosh;가수=qo‘shiqchi;두부=tofu"]),
+ C("So‘zni harflarga ajrating","To‘g‘ri tarkibni tanlang.","Masalan: <b class='ko'>나무</b> → ㄴ + ㅏ · ㅁ + ㅜ",[
+  ["바다","dengiz","ㅂ+ㅏ · ㄷ+ㅏ|ㅃ+ㅏ · ㄷ+ㅏ|ㅂ+ㅓ · ㄷ+ㅏ"],["포도","uzum","ㅍ+ㅗ · ㄷ+ㅗ|ㅂ+ㅗ · ㄷ+ㅗ|ㅍ+ㅜ · ㄷ+ㅗ"],["커피","qahva","ㅋ+ㅓ · ㅍ+ㅣ|ㄱ+ㅓ · ㅍ+ㅣ|ㅋ+ㅗ · ㅂ+ㅣ"],["토끼","quyon","ㅌ+ㅗ · ㄲ+ㅣ|ㄷ+ㅗ · ㄲ+ㅣ|ㅌ+ㅗ · ㅋ+ㅣ"],["치마","yubka","ㅊ+ㅣ · ㅁ+ㅏ|ㅈ+ㅣ · ㅁ+ㅏ|ㅊ+ㅡ · ㅁ+ㅏ"]])
+],
+grammar:[
+ C("Qaysi guruhga kiradi?","Oddiy, nafasli yoki tarang?","Oddiy: <b class='ko'>ㄱ ㄷ ㅂ ㅈ ㅅ</b> · Nafasli: <b class='ko'>ㅋ ㅌ ㅍ ㅊ</b> · Tarang: <b class='ko'>ㄲ ㄸ ㅃ ㅉ ㅆ</b>",[
+  ["ㅋ","","nafasli|oddiy|tarang"],["ㄸ","","tarang|oddiy|nafasli"],["ㅈ","","oddiy|nafasli|tarang"],["ㅍ","","nafasli|tarang|oddiy"],["ㅆ","","tarang|oddiy|nafasli"],["ㄱ","","oddiy|tarang|nafasli"]]),
+ C("Qanday eshitiladi?","Belgilangan harf qanday o‘qiladi?","ㄱ ㄷ ㅂ ㅈ so‘z boshida <b>jarangsiz</b>, unlilar orasida <b>jarangli</b>. ㄹ unlidan oldin <b>r</b>, oxirida <b>l</b>.",[
+  ["고기 — ikkinchi ㄱ","","g|k|kk"],["바다 — birinchi ㅂ","","p|b|pp"],["자주 — ikkinchi ㅈ","","j|ch|jj"],["다리 — ㄹ","","r|l|n"],["물 — ㄹ","","l|r|m"]]),
+ F("Bo‘g‘in tuzing","Koreyscha klaviaturada yozing.","Undosh + unli = bo‘g‘in: ㄴ + ㅏ = <b class='ko'>나</b>",[
+  ["ㄴ + ㅏ = …","나"],["ㅁ + ㅗ = …","모"],["ㅎ + ㅣ = …","히"],["ㄱ + ㅜ = …","구"],["ㅊ + ㅏ = …","차"],["ㅆ + ㅏ = …","싸"]]),
+ C("Harfning nomi","To‘g‘ri nomni tanlang.","",[["ㄷ","","디귿|디읃|지읒"],["ㅅ","","시옷|시읏|치읓"],["ㅋ","","키읔|기역|티읕"],["ㅎ","","히읗|히응|이응"],["ㅉ","","쌍지읒|쌍시옷|쌍디귿"]])
+],
+writing:[
+ T([["Koreys tilida 19 ta undosh bor.",1],["ㅇ bo‘g‘in boshida “ng” deb o‘qiladi.",0],["ㄹ bo‘g‘in oxirida “l” deb o‘qiladi.",1],["ㅊ — tarang undosh.",0],["Qo‘sh undoshlar nomi oldiga 쌍 qo‘shiladi.",1]]),
+ HW(["19 ta undoshni nomlari bilan yod oling (<span class='ko'>기역, 니은, 디귿…</span>).","Bo‘g‘in jadvalini boshidan oxirigacha ovoz chiqarib o‘qing.","O‘qish mashqidagi so‘zlarni 3 martadan yozib, rasmini guruhga yuboring."],"Barakalla, ikkinchi darsni tugatdingiz!")
+]});
+
+/* ===== 3-DARS · 받침 ===== */
+U.push({label:"3-dars", tag:"3-dars · 받침", ko:"받침 va 연음", uz:"Pastki undosh", topics:"받침 nima? · 7 ta tovush guruhi · bog‘lanib o‘qish (연음) · ikkilik 받침",
+vocab:[
+ INF("받침 nima?",
+  `<p><b class="ko">받침</b> — bo‘g‘inning eng pastida turadigan undosh. <span class="ko">“받치다”</span> — “tagidan tutib turmoq” degan ma’noni beradi.</p>`+
+  R(1,"받침 qayerda yoziladi?","받침 har doim bo‘g‘inning eng pastiga — undosh va unlining tagiga yoziladi.","ㅎ+ㅏ+ㄴ = 한 &nbsp;·&nbsp; ㄱ+ㅡ+ㄹ = 글 &nbsp;·&nbsp; ㅂ+ㅏ+ㅂ = 밥")+
+  R(2,"Yozilishi bitta — o‘qilishi boshqa","받침da deyarli barcha undoshlar ishlatiladi, lekin ular faqat <b>7 xil tovushda</b> o‘qiladi: [k] [n] [t] [l] [m] [p] [ng].","옷 → [옫] &nbsp;·&nbsp; 꽃 → [꼳] &nbsp;·&nbsp; 낮 → [낟]")+
+  R(3,"ㅇ pastda “ng” bo‘ladi","Bo‘g‘in boshida ㅇ o‘qilmaydi, ammo 받침 bo‘lib kelganda burundan chiqadigan <b>“ng”</b> tovushini beradi.","아 [a] → 앙 [ang] &nbsp;·&nbsp; 가 [ka] → 강 [kang]")+
+  R(4,"받침 to‘liq aytilmaydi","[k] [t] [p] tovushlari oxirida “yutib” yuboriladi: lablar yoki til o‘z joyida to‘xtaydi, lekin havo chiqarilmaydi.")),
+ INF("7 ta tovush guruhi",
+  `<div style="overflow-x:auto"><table class="gt ko"><tr><th>Tovush</th><th>Shu tovushda o‘qiladigan harflar</th><th>Misollar</th></tr>
+  <tr><th>ㄱ [k]</th><td>ㄱ ㅋ ㄲ</td><td>책 · 부엌 · 밖</td></tr><tr><th>ㄴ [n]</th><td>ㄴ</td><td>산 · 눈</td></tr><tr><th>ㄷ [t]</th><td>ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ</td><td>옷 · 낮 · 꽃</td></tr><tr><th>ㄹ [l]</th><td>ㄹ</td><td>물 · 말</td></tr><tr><th>ㅁ [m]</th><td>ㅁ</td><td>밤 · 감</td></tr><tr><th>ㅂ [p]</th><td>ㅂ ㅍ</td><td>밥 · 앞</td></tr><tr><th>ㅇ [ng]</th><td>ㅇ</td><td>강 · 방</td></tr></table></div>
+  <p class="note">Eng ko‘p chalkashtiriladigan guruh — <b>[t]</b>: <span class="ko">ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ</span> — yettitasi ham so‘z oxirida bir xil, qisqa [t] bo‘lib eshitiladi. Masalan, <span class="ko">옷</span> (kiyim), <span class="ko">낮</span> (kunduz) va <span class="ko">꽃</span> (gul) so‘zlarining oxiri bir xil eshitiladi.</p>`,
+  "Shu jadvalni yod olsangiz, istalgan 받침ni to‘g‘ri o‘qiysiz."),
+ INF("연음 va ikkilik 받침",
+  R(1,"Bog‘lanib o‘qish · 연음","받침dan keyin <b class='ko'>ㅇ</b> bilan boshlanadigan bo‘g‘in kelsa, 받침 ㅇ ning o‘rniga “ko‘chib” o‘tadi va asl tovushida o‘qiladi.","음악 → [으막] · 한국어 → [한구거] · 옷이 → [오시]<br>책을 → [채글] · 꽃이 → [꼬치] · 밥을 → [바블]")+
+  R(2,"Diqqat: 옷 [옫], lekin 옷이 [오시]","So‘z oxirida ㅅ [t] bo‘lib eshitiladi, ammo 연음da o‘zining asl [s] tovushiga qaytadi. Shuning uchun so‘zning yozilishini yodda tutish muhim.")+
+  R(3,"Ikkilik 받침","Pastda ikkita undosh tursa, so‘z oxirida yoki undoshdan oldin ulardan faqat bittasi o‘qiladi.","닭 → [닥] tovuq · 앉다 → [안따] o‘tirmoq · 없다 → [업따] yo‘q<br>많다 → [만타] ko‘p · 읽다 → [익따] o‘qimoq · 삶 → [삼] hayot")),
+ M("받침 → tovush",["책=[k];산=[n];옷=[t];물=[l];밤=[m];밥=[p];강=[ng]","부엌=[k];눈=[n];꽃=[t];말=[l];감=[m];앞=[p];방=[ng]"])
+],
+reading:[
+ B("책=kitob; 산=tog‘; 옷=kiyim; 물=suv; 밤=tun; 밥=guruch, ovqat; 강=daryo; 꽃=gul; 집=uy; 눈=ko‘z / qor; 한국=Koreya; 학교=maktab; 가방=sumka; 친구=do‘st; 선생님=ustoz; 사랑=sevgi"),
+ M("So‘z va tarjima",["책=kitob;산=tog‘;옷=kiyim;물=suv;밤=tun;강=daryo;꽃=gul;집=uy","한국=Koreya;학교=maktab;가방=sumka;친구=do‘st;선생님=ustoz;사랑=sevgi;밥=guruch, ovqat;눈=ko‘z / qor"]),
+ C("받침 qaysi guruhga kiradi?","O‘qishdan oldin 받침 tovushini aniqlang.","Maslahat: <b class='ko'>꽃</b> so‘zida ㅊ yozilgan, lekin [t] guruhiga kiradi — [꼳].",[
+  ["꽃","gul","[t]|[ch]|[k]"],["집","uy","[p]|[t]|[m]"],["부엌","oshxona","[k]|[t]|[p]"],["낮","kunduz","[t]|[ch]|[n]"],["앞","old","[p]|[t]|[ph]"],["강","daryo","[ng]|[n]|[k]"]])
+],
+grammar:[
+ C("1-mashq · 받침 qanday o‘qiladi?","To‘g‘ri talaffuzni tanlang.","",[
+  ["옷","","[옫]|[옷]|[오]"],["부엌","","[부억]|[부엇]|[부업]"],["앞","","[압]|[앋]|[아]"],["낮","","[낟]|[낙]|[난]"],["꽃","","[꼳]|[꼭]|[꼿]"],["밖","","[박]|[받]|[밥]"]]),
+ C("2-mashq · 연음: qanday o‘qiladi?","Bog‘lanib o‘qishni tanlang.","받침 + <b class='ko'>ㅇ</b> → 받침 keyingi bo‘g‘inga ko‘chadi va asl tovushida o‘qiladi.",[
+  ["음악","","[으막]|[음아]|[음막]"],["옷이","","[오시]|[오디]|[옫이]"],["한국어","","[한구거]|[한국거]|[한구어]"],["책이","","[채기]|[책기]|[채이]"],["밥을","","[바블]|[밥블]|[바끌]"],["꽃이","","[꼬치]|[꼬시]|[꼳이]"]]),
+ C("Ikkilik 받침","Qaysi talaffuz to‘g‘ri?","Ikkita undoshdan faqat bittasi o‘qiladi.",[
+  ["닭","tovuq","[닥]|[달]|[담]"],["없다","yo‘q","[업따]|[엇따]|[언다]"],["읽다","o‘qimoq","[익따]|[일따]|[잇다]"],["삶","hayot","[삼]|[살]|[삽]"]]),
+ F("받침li bo‘g‘in yozing","Koreyscha klaviaturada yozing.","가 + 받침: 각 · 간 · 갇 · 갈 · 감 · 갑 · 강",[
+  ["가 + ㄱ = …","각"],["가 + ㄴ = …","간"],["가 + ㄹ = …","갈"],["가 + ㅁ = …","감"],["가 + ㅂ = …","갑"],["가 + ㅇ = …","강"]])
+],
+writing:[
+ T([["받침 bo‘g‘inning eng pastiga yoziladi.",1],["받침lar 10 xil tovushda o‘qiladi.",0],["옷, 낮, 꽃 so‘zlarining oxiri bir xil [t] eshitiladi.",1],["옷이 so‘zi [오디] deb o‘qiladi.",0],["ㅇ 받침 bo‘lsa “ng” tovushini beradi.",1]]),
+ HW(["7 ta tovush guruhi jadvalini yod oling.","O‘qish mashqidagi 16 ta so‘zni 3 martadan yozing va ovoz chiqarib o‘qing.","연음 misollarini daftarga yozib, talaffuzini yoniga qavs ichida yozing.","Yozganlaringizni rasmga olib, guruhga yuboring."],"Barakalla, endi siz koreys alifbosini to‘liq bilasiz!")
+]});
+
+/* ===== 4-DARS · 발음 ===== */
+U.push({label:"4-dars", tag:"4-dars · 발음", ko:"발음", uz:"Tovush o‘zgarishlari", topics:"경음화 · 비음화 · 유음화 · 격음화 · ㅎ 탈락 · 구개음화 — talaffuzning 6 ta asosiy qoidasi",
+vocab:[
+ INF("Tovush o‘zgarishlari · 1",
+  `<p>Ikki bo‘g‘in yonma-yon kelganda, birinchisining 받침i va ikkinchisining boshidagi undosh bir-biriga ta’sir qiladi. <b>Yozilishi o‘zgarmaydi — faqat talaffuz o‘zgaradi.</b></p>`+
+  R(1,"경음화 — tarang tovushga aylanish","[k] [t] [p] deb o‘qiladigan 받침dan keyin keladigan oddiy undosh tarang bo‘lib qoladi.<div class='ko formula'>[k] [t] [p] + ㄱ ㄷ ㅂ ㅅ ㅈ → ㄲ ㄸ ㅃ ㅆ ㅉ</div>","학교 [학꾜] maktab · 식당 [식땅] oshxona · 잡지 [잡찌] jurnal<br>국밥 [국빱] sho‘rva · 젓가락 [젇까락] cho‘p tayoqcha · 학생 [학쌩] talaba")+
+  R(2,"비음화 — burun tovushiga o‘tish","[k] [t] [p] 받침dan keyin ㄴ yoki ㅁ kelsa, 받침 ham burun tovushiga aylanadi.<div class='ko formula'>[k] → ㅇ &nbsp; [t] → ㄴ &nbsp; [p] → ㅁ (ㄴ, ㅁ oldidan)</div>","합니다 [함니다] qiladi · 감사합니다 [감사함니다] rahmat<br>한국말 [한궁말] koreys tili · 작년 [장년] o‘tgan yil<br>거짓말 [거진말] yolg‘on · 앞문 [암문] old eshik")),
+ INF("Tovush o‘zgarishlari · 2",
+  R(3,"유음화 — ㄴ ning ㄹ ga aylanishi","ㄴ va ㄹ yonma-yon kelsa, qaysi tartibda bo‘lishidan qat’i nazar, ikkalasi ham [ㄹ] deb o‘qiladi.<div class='ko formula'>ㄴ + ㄹ → ㄹㄹ &nbsp; ㄹ + ㄴ → ㄹㄹ</div>","신라 [실라] Silla · 연락 [열락] aloqa · 설날 [설랄] Yangi yil<br>한류 [할류] Koreys to‘lqini · 칼날 [칼랄] pichoq tig‘i · 편리 [펼리] qulaylik")+
+  R(4,"격음화 — nafasli tovushga aylanish","ㅎ oddiy undosh ㄱ ㄷ ㅂ ㅈ bilan uchrashsa, ular qo‘shilib nafasli tovush hosil qiladi.<div class='ko formula'>ㅎ + ㄱ ㄷ ㅂ ㅈ (yoki aksincha) → ㅋ ㅌ ㅍ ㅊ</div>","좋다 [조타] yaxshi · 축하 [추카] tabrik · 입학 [이팍] o‘qishga kirish<br>많다 [만타] ko‘p · 놓고 [노코] qo‘yib · 급하다 [그파다] shoshilinch"),
+  "Bu ikki qoida ㄹ va ㅎ harflari bilan bog‘liq."),
+ INF("Tovush o‘zgarishlari · 3",
+  R(5,"ㅎ 탈락 — ㅎ ning tushib qolishi","받침dagi ㅎ dan keyin unli kelsa, ㅎ umuman o‘qilmaydi.<div class='ko formula'>ㅎ + unli → ㅎ o‘qilmaydi</div>","좋아요 [조아요] yaxshi · 많이 [마니] ko‘p · 괜찮아요 [괜차나요] hechqisi yo‘q<br>싫어요 [시러요] yoqmaydi · 넣어요 [너어요] solaman · 놓아요 [노아요] qo‘yaman")+
+  R(6,"구개음화 — ㄷ, ㅌ ning ㅈ, ㅊ ga o‘tishi","ㄷ yoki ㅌ 받침dan keyin 이 kelsa, ular [ㅈ] va [ㅊ] deb o‘qiladi.<div class='ko formula'>ㄷ + 이 → 지 &nbsp; ㅌ + 이 → 치</div>","같이 [가치] birga · 굳이 [구지] ataylab · 해돋이 [해도지] quyosh chiqishi<br>맏이 [마지] to‘ng‘ich · 밭이 [바치] dala (-i) · 끝이 [끄치] oxiri"),
+  "Oxirgi ikki qoida: ㅎ ning yo‘qolishi va ㄷ, ㅌ ning ㅈ, ㅊ ga o‘tishi."),
+ INF("Qoidalar jadvali",
+  `<div style="overflow-x:auto"><table class="gt ko"><tr><th>Qoida</th><th>Qachon?</th><th>Misol</th></tr>
+  <tr><th>경음화<br><small>tarang tovush</small></th><td>[k][t][p] + ㄱㄷㅂㅅㅈ → ㄲㄸㅃㅆㅉ</td><td>학교 [학꾜]</td></tr>
+  <tr><th>비음화<br><small>burun tovushi</small></th><td>[k][t][p] + ㄴ, ㅁ → ㅇ, ㄴ, ㅁ</td><td>합니다 [함니다]</td></tr>
+  <tr><th>유음화<br><small>ㄴ → ㄹ</small></th><td>ㄴ + ㄹ, ㄹ + ㄴ → ㄹㄹ</td><td>연락 [열락]</td></tr>
+  <tr><th>격음화<br><small>nafasli tovush</small></th><td>ㅎ + ㄱㄷㅂㅈ → ㅋㅌㅍㅊ</td><td>좋다 [조타]</td></tr>
+  <tr><th>ㅎ 탈락<br><small>ㅎ tushadi</small></th><td>ㅎ + unli → ㅎ o‘qilmaydi</td><td>좋아요 [조아요]</td></tr>
+  <tr><th>구개음화<br><small>ㄷ, ㅌ → ㅈ, ㅊ</small></th><td>ㄷ/ㅌ + 이 → 지/치</td><td>같이 [가치]</td></tr></table></div>
+  <p class="note">Eslatma: 3-darsdagi <span class="ko">연음</span> ham tovush o‘zgarishining bir turi: <span class="ko">음악 → [으막]</span>. Bitta so‘zda bir nechta qoida birga ishlashi mumkin: <span class="ko">맛있어요 → [마시써요]</span>.</p>
+  <p class="note"><b>✓ Qanday tekshiraman?</b> 1) 받침 qaysi tovushda o‘qilishini aniqlang ([k] [t] [p] [n] [l] [m] [ng]). 2) Keyingi bo‘g‘inning birinchi harfiga qarang. 3) Jadvaldan mos qoidani toping.</p>`,
+  "Barcha 6 ta qoida bitta joyda.")
+],
+reading:[
+ LB("Kundalik so‘z va iboralar","Bosing — to‘g‘ri talaffuzi va tarjimasi chiqadi.","감사합니다=rahmat|[감사함니다]; 안녕하십니까=assalomu alaykum|[안녕하심니까]; 학교=maktab|[학꾜]; 한국말=koreys tili|[한궁말]; 축하해요=tabriklayman|[추카해요]; 같이 가요=birga boraylik|[가치 가요]; 괜찮아요=hechqisi yo‘q|[괜차나요]; 맛있어요=mazali|[마시써요]; 식당=oshxona|[식땅]; 많이=ko‘p|[마니]; 설날=Yangi yil|[설랄]; 입학=o‘qishga kirish|[이팍]"),
+ M("Yozilishi va talaffuzi",["감사합니다=[감사함니다];한국말=[한궁말];축하해요=[추카해요];같이=[가치];괜찮아요=[괜차나요];맛있어요=[마시써요]","식당=[식땅];많이=[마니];설날=[설랄];입학=[이팍];학교=[학꾜];연락=[열락]"]),
+ INF("Maslahat",`<p><b class="ko">감사합니다</b> va <b class="ko">안녕하십니까</b> — eng ko‘p ishlatiladigan iboralar. Ulardagi <b class="ko">비음화</b>ni (ㅂ → ㅁ) birinchi kundan to‘g‘ri aytishga odatlaning.</p>`)
+],
+grammar:[
+ C("Talaffuzini toping","Har bir so‘zning to‘g‘ri talaffuzini tanlang.","",[
+  ["국밥","","[국빱]|[국밥]|[궁밥]"],["박물관","","[방물관]|[박물관]|[밤물관]"],["입학","","[이팍]|[입학]|[이박]"],["신라","","[실라]|[신나]|[신라]"],["놓다","","[노타]|[노다]|[녿다]"],["굳이","","[구지]|[구디]|[굳이]"],
+  ["좋아해요","","[조아해요]|[조하해요]|[조타해요]"],["숙제","","[숙쩨]|[숙제]|[수께]"],["앞문","","[암문]|[압문]|[앞문]"],["칼날","","[칼랄]|[칸날]|[칼날]"],["밥도","","[밥또]|[밥도]|[밤도]"],["맏이","","[마지]|[마디]|[맏이]"]]),
+ C("Qaysi qoida ishladi?","Qoidani tanlang (A–F).","A 경음화 · B 비음화 · C 유음화 · D 격음화 · E ㅎ 탈락 · F 구개음화",[
+  ["국밥 → [국빱]","","A 경음화|B 비음화|D 격음화"],["박물관 → [방물관]","","B 비음화|A 경음화|C 유음화"],["입학 → [이팍]","","D 격음화|A 경음화|E ㅎ 탈락"],["신라 → [실라]","","C 유음화|B 비음화|F 구개음화"],["놓다 → [노타]","","D 격음화|E ㅎ 탈락|A 경음화"],["굳이 → [구지]","","F 구개음화|C 유음화|A 경음화"],
+  ["좋아해요 → [조아해요]","","E ㅎ 탈락|D 격음화|B 비음화"],["숙제 → [숙쩨]","","A 경음화|D 격음화|F 구개음화"],["앞문 → [암문]","","B 비음화|C 유음화|A 경음화"],["칼날 → [칼랄]","","C 유음화|B 비음화|E ㅎ 탈락"],["밥도 → [밥또]","","A 경음화|B 비음화|D 격음화"],["맏이 → [마지]","","F 구개음화|A 경음화|E ㅎ 탈락"]])
+],
+writing:[
+ T([["Tovush o‘zgarishida yozilishi ham o‘zgaradi.",0],["합니다 [함니다] deb o‘qiladi — bu 비음화.",1],["ㄴ va ㄹ yonma-yon kelsa, ikkalasi ham [ㄹ] o‘qiladi.",1],["좋아요 so‘zida ㅎ aniq eshitiladi.",0],["같이 [가치] deb o‘qiladi.",1]]),
+ HW(["Qoidalar jadvalini daftarga ko‘chirib yozing.","Har bir qoidaga 3 tadan o‘zingiz misol toping.","O‘qish mashqidagi iboralarni ovozli xabar qilib yozib, guruhga yuboring."],"Barakalla, endi siz koreyschani to‘g‘ri talaffuz bilan o‘qiysiz!")
+]});
+
+const PUZ=[];
+
+
+const TABS = /*TABS*/[["vocab","Qoidalar"],["reading","O‘qish"],["grammar","Mashqlar"],["writing","Uyga vazifa"]];
+const COLORS=["#c2581c","#6a4fbf","#178a7a","#b03a6f"];
+U.forEach((u,i)=>{if(PUZ[i])u.vocab.splice(2,0,PUZ[i]);});
+const UNITS=U.map((u,i)=>Object.assign(u,{id:"u"+(i+1),num:i+1,color:COLORS[i%COLORS.length]}));
+
+/* ============ SAQLASH ============ */
+const KEY="korean-hw-iroda-alifbo-v1";
+let S={name:"",done:{},score:{},text:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ============ YORDAMCHILAR ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v);}k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));});return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>s.replace(/[\s.?!,。~·]/g,"").trim();
+const isKo=s=>/[가-힣]/.test(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800);}
+function speak(){}
+function sayBtn(txt){return el("button",{class:"say",title:"Tinglash","aria-label":"Tinglash",onclick:e=>{e.stopPropagation();speak(txt);}},"🔊");}
+
+/* Romanizatsiya (soddalashtirilgan) */
+const RI=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+const RM=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+const RF=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+const RL=["","g","kk","ks","n","nj","nh","d","r","lg","lm","lb","ls","lt","lp","lh","m","b","bs","s","ss","ng","j","ch","k","t","p",""];
+function roman(str){let out="",ch=[...str];for(let i=0;i<ch.length;i++){const c=ch[i].charCodeAt(0);if(c<0xAC00||c>0xD7A3){out+=ch[i];continue;}
+  const n=c-0xAC00,ini=Math.floor(n/588),med=Math.floor((n%588)/28),fin=n%28;let syl=(i===0||!isKo(ch[i-1])?(ini===5?"r":RI[ini]):RI[ini])+RM[med];
+  const nx=ch[i+1]?ch[i+1].charCodeAt(0):0;const nextVowelStart=nx>=0xAC00&&nx<=0xD7A3&&Math.floor((nx-0xAC00)/588)===11;
+  syl+= fin? (nextVowelStart&&fin!==21?RL[fin]:RF[fin]) :"";out+=syl;}return out;}
+
+function taskList(u){const l=[];for(const[t]of TABS){if(t==="writing"&&!Array.isArray(u.writing)){l.push(u.id+"-writing-1");l.push(u.id+"-writing-3");}else u[t].forEach((x,i)=>{if(x.type!=="text"&&x.type!=="bank"&&x.type!=="info")l.push(`${u.id}-${t}-${i}`);});}return l;}
+function unitProgress(u){const l=taskList(u);return[l.filter(k=>S.done[k]).length,l.length];}
+function tabDone(u,t){const l=taskList(u).filter(k=>k.startsWith(`${u.id}-${t}-`));return l.length&&l.every(k=>S.done[k]);}
+function markDone(key,score,total){if(!S.done[key]){S.done[key]=true;if(score!=null)S.score[key]=[score,total];save();toast("✅ Topshiriq bajarildi!");refreshTabs();}}
+
+/* ============ TOPSHIRIQ TURLARI ============ */
+function card(t,instr,rule){const c=el("div",{class:"card"},el("h3",{class:isKo(t)?"ko":""},t));if(instr)c.append(el("div",{class:"instr"},instr));if(rule)c.append(el("div",{class:"rule",html:rule}));return c;}
+
+function rBank(x){const c=card(x.title,x.instr);const g=el("div",{class:"bank"});
+  x.words.forEach(([w,t,rm])=>{const b=el("div",{class:"flip",role:"button",tabindex:"0"});
+    const draw=()=>{b.innerHTML="";b.append(el("span",{class:"w ko"},w));if(b.classList.contains("open"))b.append(el("span",{class:"r"},rm||roman(w)),el("span",{class:"t"},t));};
+    b.onclick=()=>{b.classList.toggle("open");draw();};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click();}};draw();g.append(b);});
+  c.append(g);return c;}
+
+function rMatch(x,key){const c=card(x.title,x.instr);let r=0,errors=0,total=0;const box=el("div");c.append(box);
+  x.rounds.forEach(rd=>total+=rd.length);
+  const draw=()=>{box.innerHTML="";if(r>=x.rounds.length){box.append(el("div",{class:"fb ok"},`🎉 Barakalla! Xatolar: ${errors}`),el("button",{class:"btn ghost",style:"margin-top:8px",onclick:()=>{r=0;errors=0;draw();}},"Qaytadan"));return;}
+    const rd=x.rounds[r];box.append(el("div",{class:"small",style:"margin-bottom:6px"},`${r+1}-bosqich / ${x.rounds.length}`));
+    let sel=null,left=rd.length;const L=el("div",{class:"col"}),R=el("div",{class:"col"});
+    const L2=shuffle(rd.map((p,i)=>({t:p[0],i}))),R2=shuffle(rd.map((p,i)=>({t:p[1],i})));
+    const mk=(o,side)=>{const b=el("button",{class:"mi"+(isKo(o.t)?" ko":"")},o.t);b.onclick=()=>{if(b.classList.contains("done"))return;
+      if(isKo(o.t))speak(o.t);
+      if(!sel||sel.side===side){if(sel)sel.b.classList.remove("sel");sel={b,o,side};b.classList.add("sel");return;}
+      if(sel.o.i===o.i){sel.b.classList.remove("sel");sel.b.classList.add("done");b.classList.add("done");sel=null;if(--left===0){r++;setTimeout(()=>{if(r>=x.rounds.length)markDone(key,Math.max(0,total-errors),total);draw();},450);}}
+      else{errors++;[b,sel.b].forEach(z=>{z.classList.remove("sel");z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),400);});sel=null;}};return b;};
+    L2.forEach(o=>L.append(mk(o,"L")));R2.forEach(o=>R.append(mk(o,"R")));box.append(el("div",{class:"match"},L,R));};
+  draw();return c;}
+
+function qhead(i,q,gl){const d=el("div",{},el("span",{class:"qn"},i+1),el("span",{class:isKo(q)?"ko":""},q));if(gl)d.append(el("span",{class:"gl"},gl));return d;}
+
+function rMC(x,key){const c=card(x.title,x.instr,x.rule);let right=0,first=0;
+  x.items.forEach((it,i)=>{const q=el("div",{class:"q"},qhead(i,it.q,it.gl));const o=el("div",{class:"opts"});let tried=false;
+    shuffle(it.o.map((t,j)=>({t,j}))).forEach(({t,j})=>{const b=el("button",{class:"opt"+(isKo(t)?" ko":"")},t);b.onclick=()=>{if(j===0){b.classList.add("right");o.querySelectorAll("button").forEach(z=>z.disabled=true);if(isKo(t)&&t.length>3)speak(t);if(!tried)first++;if(++right===x.items.length)markDone(key,first,x.items.length);}else{b.classList.add("wrong");b.disabled=true;tried=true;}};o.append(b);});
+    q.append(o);c.append(q);});return c;}
+
+function rTF(x,key){const c=card(x.title,x.instr);let right=0,first=0;
+  x.items.forEach((it,i)=>{const q=el("div",{class:"q"},qhead(i,it.q));const o=el("div",{class:"opts"});let tried=false;
+    [["To'g'ri ✓",true],["Noto'g'ri ✗",false]].forEach(([t,v])=>{const b=el("button",{class:"opt"},t);b.onclick=()=>{if(v===it.a){b.classList.add("right");o.querySelectorAll("button").forEach(z=>z.disabled=true);if(!tried)first++;if(++right===x.items.length)markDone(key,first,x.items.length);}else{b.classList.add("wrong");b.disabled=true;tried=true;}};o.append(b);});
+    q.append(o);c.append(q);});return c;}
+
+function rFill(x,key){const c=card(x.title,x.instr,x.rule);let right=0,first=0;
+  x.items.forEach((it,i)=>{const q=el("div",{class:"q"},qhead(i,it.q,it.gl));const inp=el("input",{type:"text",class:"ko",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Javob",lang:"ko"});const fb=el("div",{class:"fb"});let tried=false,ok=false,hints=0;
+    const check=()=>{if(ok)return;const v=norm(inp.value);if(!v){fb.className="fb hint";fb.textContent="Avval javob yozing.";return;}
+      if(it.a.some(a=>norm(a)===v)){ok=true;inp.className="ko right";inp.readOnly=true;fb.className="fb ok";fb.textContent="✓ To'g'ri!";speak(it.a[0]);if(!tried)first++;if(++right===x.items.length)markDone(key,first,x.items.length);}
+      else{tried=true;inp.className="ko wrong";fb.className="fb no";fb.textContent="✗ Qayta urinib ko'ring.";}};
+    inp.onkeydown=e=>{if(e.key==="Enter")check();};
+    const hint=()=>{if(ok)return;tried=true;hints++;const a=[...it.a[0]];const n=Math.min(hints,Math.max(1,a.length-1));fb.className="fb hint";fb.innerHTML="";fb.append("💡 Boshlanishi: ",el("b",{class:"ko"},a.slice(0,n).join("")+"…"));};
+    q.append(el("div",{class:"row"},inp,el("button",{class:"btn",onclick:check},"Tekshirish"),el("button",{class:"btn ghost",onclick:hint},"Yordam")),fb);c.append(q);});return c;}
+
+function rOrder(x,key){const c=card(x.title,x.instr);let right=0,first=0;
+  x.items.forEach((it,i)=>{const q=el("div",{class:"q"},el("div",{},el("span",{class:"qn"},i+1),it.gl));const build=el("div",{class:"build ko"});const pool=el("div",{class:"opts ko"});const fb=el("div",{class:"fb"});let picked=[],tried=false,ok=false;
+    let chips=shuffle(it.w.map((w,j)=>({w,j})));if(chips.length>1&&chips.every((z,k)=>z.j===k))chips.reverse();
+    const draw=()=>{build.innerHTML="";pool.innerHTML="";
+      picked.forEach((p,k)=>build.append(el("button",{class:"chip",onclick:()=>{if(ok)return;picked.splice(k,1);draw();}},p.w)));
+      chips.forEach(p=>{const u=picked.includes(p);pool.append(el("button",{class:"chip"+(u?" used":""),onclick:()=>{if(ok||u)return;picked.push(p);draw();}},p.w));});};
+    const check=()=>{if(ok)return;if(picked.length<it.w.length){fb.className="fb hint";fb.textContent="Hamma so'zlarni ishlating.";return;}
+      const got=norm(picked.map(p=>p.w).join(" "));
+      if([it.w.join(" "),...it.alt].some(s=>norm(s)===got)){ok=true;fb.className="fb ok";fb.textContent="✓ To'g'ri!";speak(picked.map(p=>p.w).join(" "));if(!tried)first++;if(++right===x.items.length)markDone(key,first,x.items.length);}
+      else{tried=true;fb.className="fb no";fb.textContent="✗ Tartib noto'g'ri. So'zni bosib qaytaring.";}};
+    draw();q.append(build,pool,el("div",{class:"row"},el("button",{class:"btn",onclick:check},"Tekshirish"),el("button",{class:"btn ghost",onclick:()=>{if(!ok){picked=[];fb.textContent="";draw();}}},"Tozalash")),fb);c.append(q);});return c;}
+
+function rInfo(x){const c=card(x.title,x.instr);c.append(el("div",{class:"info",html:x.html}));return c;}
+function pdfCard(){return el("a",{class:"card pdf",href:PDF,target:"_blank",rel:"noopener"},el("span",{class:"pi"},"📥"),el("span",{},el("b",{},"PDF darslikni yuklab olish"),el("br"),el("span",{class:"small"},"29 sahifa · chop etish va daftarda ishlash uchun")));}
+function rText(x){const c=card(x.title,x.instr);const d=el("div",{class:"text ko"});
+  x.paras.forEach(p=>{const P=el("p");p.split(/(\[[^\]]+\])/).forEach(seg=>{const m=seg.match(/^\[([^|]+)\|([^\]]+)\]$/);if(m){const b=el("button",{class:"gw"},m[1]);let tip=null;b.onclick=()=>{if(tip){tip.remove();tip=null;}else{tip=el("span",{class:"tip"},m[2]);b.after(tip);speak(m[1]);}};P.append(b);}else P.append(seg);});
+    d.append(P);});c.append(d);return c;}
+
+function rTable(x){const c=card(x.title,x.instr);const t=el("table",{class:"syl ko"});const hr=el("tr",{},el("th",{},""));x.cols.forEach(v=>hr.append(el("th",{},v)));t.append(hr);
+  x.rows.forEach(([cons,ini])=>{const tr=el("tr",{},el("th",{},cons));x.cols.forEach((v,j)=>{const ch=String.fromCharCode(0xAC00+(x.ci[cons])*588+x.vi[j]*28);let rd=(ini+x.vr[j]);if(ch==="시")rd="shi";const td=el("td",{},el("button",{class:"sylb",onclick:e=>{const b=e.currentTarget;b.classList.toggle("open");b.querySelector(".r").textContent=b.classList.contains("open")?rd:"";}},el("span",{},ch),el("span",{class:"r"},"")));tr.append(td);});t.append(tr);});
+  c.append(el("div",{style:"overflow-x:auto"},t));return c;}
+function sendCard(u){const c=card("📋 Natijani o'qituvchiga yuborish","Tugma ismingiz va ballaringizni nusxalaydi – keyin uni o'qituvchingizga xabar qilib yuboring.");const box=el("textarea",{class:"copybox",readonly:"readonly",style:"min-height:140px"});
+  c.append(el("button",{class:"btn",onclick:async()=>{const rep=report(u);box.value=rep;try{await navigator.clipboard.writeText(rep);toast("📋 Nusxalandi! Endi o'qituvchiga yuboring.");box.style.display="none";}catch(e){box.style.display="block";box.focus();box.select();toast("Matnni belgilab, nusxa oling.");}}},"📋 Nusxa olib, o'qituvchiga yuborish"),box);return c;}
+
+/* ============ YOZUV ============ */
+function countSent(v){return v.split(/[.!?\n]+/).map(z=>z.trim()).filter(z=>isKo(z)).length;}
+function rWriting(u){const w=u.writing,wrap=el("div");wrap.append(el("h2",{style:"margin:0 0 12px"},w.title));
+  const s=w.click,c1=card("1-qadam · Xatolarni toping","Xato yozilgan so'zlarni bosing, keyin «Tekshirish»ni bosing.",s.rule);const txt=el("div",{class:"clicktext ko"});const toks=[];
+  s.text.split(/(\*[^*]+\*|\s+)/).forEach(seg=>{if(!seg)return;if(/^\s+$/.test(seg)){txt.append(" ");return;}
+    const m=seg.match(/^\*([^|*]+)(?:\|([^*]+))?\*$/);let word,target=false,fix=null;if(m){word=m[1];target=true;fix=m[2]||null;}else word=seg;
+    const mm=word.match(/^(.*?)([.?!,']*)$/s);const core=mm[1],punct=mm[2];if(!core){txt.append(punct);return;}
+    const lead=core.match(/^(['"]*)(.*)$/s);if(lead[1])txt.append(lead[1]);
+    const b=el("button",{class:"cw"},lead[2]);const tk={b,target,fix,core:lead[2]};b.onclick=()=>{if(c1._checked)return;b.classList.toggle("sel");};toks.push(tk);txt.append(b);if(punct)txt.append(punct);});
+  const fb1=el("div",{class:"fb"});const key1=u.id+"-writing-1";
+  const chk=el("button",{class:"btn",style:"margin-top:10px",onclick:()=>{if(c1._checked){c1._checked=false;toks.forEach(t=>{t.b.className="cw";t.b.textContent=t.core;});chk.textContent="Tekshirish";fb1.textContent="";return;}
+    c1._checked=true;let hit=0,wrong=0,n=0;toks.forEach(t=>{const sel=t.b.classList.contains("sel");if(t.target){n++;t.b.textContent=t.fix?`${t.core} → ${t.fix}`:t.core;if(sel){hit++;t.b.className="cw right";}else t.b.className="cw missed";}else if(sel){wrong++;t.b.className="cw wrong";}else t.b.className="cw";});
+    if(hit===n&&!wrong){fb1.className="fb ok";fb1.textContent=`✓ Hammasi to'g'ri! (${hit}/${n})`;markDone(key1,hit,n);}else{fb1.className="fb no";fb1.textContent=`Topildi: ${hit}/${n}. Ortiqcha belgilangan: ${wrong}. Qaytadan urinib ko'ring.`;}
+    chk.textContent="Qaytadan";}},"Tekshirish");
+  c1.append(txt,chk,fb1);wrap.append(c1);
+  const c2=card("2-qadam · Namunani o'qing","Namuna matnni diqqat bilan o'qing.");c2.append(el("div",{class:"model ko"},el("b",{},w.model.title),w.model.text));wrap.append(c2);
+  const key3=u.id+"-writing-3";const c3=card("3-qadam · Navbat sizda ✍️",w.task);c3.append(el("div",{class:"rule"},w.include));
+  const ta=el("textarea",{class:"ko",placeholder:"Shu yerga koreys tilida yozing…","aria-label":"Matn",lang:"ko"});ta.value=S.text[u.id]||"";
+  const cnt=el("div",{class:"small"});const ul=el("ul",{class:"checks"});
+  const upd=()=>{const v=ta.value;S.text[u.id]=v;save();const sents=countSent(v);
+    cnt.textContent=`${sents} ta gap (maqsad: ${w.min}–${w.max})`;ul.innerHTML="";let all=true;
+    w.checks.forEach(([test,label])=>{const ok=test==="sent"?sents>=w.min:test.test(v);if(!ok)all=false;ul.append(el("li",{class:ok?"ok":""},(ok?"✓ ":"○ ")+label));});
+    if(all&&!S.done[key3])markDone(key3);};
+  ta.oninput=upd;
+  const box=el("textarea",{class:"copybox",readonly:"readonly",style:"min-height:140px"});
+  const send=el("button",{class:"btn",onclick:async()=>{const rep=report(u);box.value=rep;try{await navigator.clipboard.writeText(rep);toast("📋 Nusxalandi! Endi o'qituvchiga yuboring.");box.style.display="none";}catch(e){box.style.display="block";box.focus();box.select();toast("Matnni belgilab, nusxa oling.");}}},"📋 Nusxa olib, o'qituvchiga yuborish");
+  c3.append(ta,cnt,ul,send,box,el("div",{class:"small",style:"margin-top:8px"},"Matningiz shu qurilmada saqlanadi. Tugma matningiz va ballaringizni nusxalaydi – keyin uni o'qituvchingizga xabar qilib yuboring."));
+  wrap.append(c3);setTimeout(upd);return wrap;}
+
+function report(u){const [d,t]=unitProgress(u);const lines=[`Koreys tili uy vazifasi (Koreys alifbosi · 한글)`,`Ism: ${S.name||"(yozilmagan)"}`,`${u.label||(u.num+"-dars")}: ${u.ko} (${u.uz})`,`Bajarildi: ${d} / ${t}`,""];
+  for(const[tab,lab]of TABS){if(tab==="writing"&&!Array.isArray(u.writing))continue;u[tab].forEach((x,i)=>{const k=`${u.id}-${tab}-${i}`;if(x.type==="text"||x.type==="bank"||x.type==="info")return;const sc=S.score[k];lines.push(`${lab} · ${x.title}: ${S.done[k]?(sc?`${sc[0]}/${sc[1]} (birinchi urinishda)`:"✓"):"bajarilmagan"}`);});}
+  if(Array.isArray(u.writing))return lines.join("\n");
+  lines.push(`Yozuv · Xatolarni topish: ${S.done[u.id+"-writing-1"]?"✓":"bajarilmagan"}`);lines.push("","— Matnim —",(S.text[u.id]||"").trim()||"(bo'sh)");return lines.join("\n");}
+
+/* ============ SAHIFALAR ============ */
+let cur=null;
+function refreshTabs(){if(!cur)return;document.querySelectorAll(".tabs button").forEach(b=>{b.querySelector(".dot").textContent=tabDone(cur,b.dataset.t)?" ✓":"";});const h=$("#prog");if(h){const[d,t]=unitProgress(cur);h.textContent=`${d} / ${t} topshiriq bajarildi`;}}
+function tgLink(){return el("a",{href:"https://t.me/"+TG,target:"_blank",rel:"noopener",class:"tg"},"@"+TG);}
+function footer(){return el("footer",{},el("div",{class:"author"},AUTHOR),el("div",{},tgLink()),el("div",{class:"small",style:"margin-top:4px"},BOOK));}
+
+function home(){cur=null;document.documentElement.style.setProperty("--accent","#c2581c");const app=$("#app");app.innerHTML="";
+  let D=0,Tt=0;UNITS.forEach(u=>{const[d,t]=unitProgress(u);D+=d;Tt+=t;});
+  app.append(el("header",{},el("div",{class:"in"},el("h1",{},"Koreys alifbosi ",el("span",{class:"ko"},"한글")),el("p",{},SUB),el("p",{class:"hauthor"},AUTHOR+" · ",tgLink()))));
+  const m=el("main");const nc=el("div",{class:"card"},el("label",{class:"nm",for:"nm"},"Ismingiz / 이름"));const ni=el("input",{type:"text",id:"nm",placeholder:"Ismingizni yozing"});ni.value=S.name;ni.oninput=()=>{S.name=ni.value;save();};
+  nc.append(ni,el("div",{class:"bar",style:"--uc:var(--ok)"},el("i",{style:`width:${Tt?D/Tt*100:0}%`})),el("div",{class:"small"},`Umumiy natija: ${D} / ${Tt} topshiriq`));m.append(nc);
+  UNITS.forEach(u=>{if(u.section)m.append(el("h2",{class:"sect"},u.section));const[d,t]=unitProgress(u);const b=el("button",{class:"card unit",style:`--uc:${u.color}`,onclick:()=>{location.hash=u.id+"-vocab";}},
+    el("div",{class:"tag"},u.tag||`${u.num}-dars · 제${u.num}과`),el("h2",{},el("span",{class:"ko"},u.ko)," ",el("span",{style:"font-weight:600;color:var(--muted);font-size:1rem"},u.uz),d===t?el("span",{class:"donebadge"},"✓ Tugallandi"):null),el("div",{class:"topics"},u.topics),el("div",{class:"bar"},el("i",{style:`width:${t?d/t*100:0}%`})),el("div",{class:"small"},`${d} / ${t} topshiriq bajarildi`));m.append(b);});
+  app.append(m,footer());window.scrollTo(0,0);}
+
+function unitPage(u,tab){cur=u;document.documentElement.style.setProperty("--accent",u.color);const app=$("#app");app.innerHTML="";
+  const[d,t]=unitProgress(u);
+  const nav=el("div",{style:"display:flex;gap:6px;flex-wrap:wrap"},el("button",{class:"back",onclick:()=>{location.hash="home";}},"← Barcha darslar"));
+  if(u.num>1)nav.append(el("button",{class:"back",onclick:()=>{location.hash=`u${u.num-1}-vocab`;}},`‹ ${UNITS[u.num-2].label||(u.num-1)+"-dars"}`));
+  if(u.num<UNITS.length)nav.append(el("button",{class:"back",onclick:()=>{location.hash=`u${u.num+1}-vocab`;}},`${UNITS[u.num].label||(u.num+1)+"-dars"} ›`));
+  app.append(el("header",{},el("div",{class:"in"},nav,el("h1",{},`${u.label||(u.num+"-dars")} · `,el("span",{class:"ko"},u.ko)," ",el("span",{style:"font-weight:600;opacity:.85;font-size:.8em"},u.uz)),el("p",{id:"prog"},`${d} / ${t} topshiriq bajarildi`))));
+  const m=el("main");const tb=el("div",{class:"tabs"});
+  TABS.forEach(([k,l])=>tb.append(el("button",{class:k===tab?"on":"","data-t":k,onclick:()=>{location.hash=`${u.id}-${k}`;}},l,el("span",{class:"dot"},""))));m.append(tb);
+  if(tab==="writing"&&!Array.isArray(u.writing))m.append(rWriting(u));
+  else{u[tab].forEach((x,i)=>{const key=`${u.id}-${tab}-${i}`;const f={info:rInfo,bank:rBank,match:rMatch,mc:rMC,tf:rTF,fill:rFill,order:rOrder,text:rText,table:rTable}[x.type];m.append(f(x,key));});
+    if(tab==="writing")m.append(sendCard(u));}
+  const idx=TABS.findIndex(z=>z[0]===tab);
+  if(idx<TABS.length-1)m.append(el("button",{class:"btn next",onclick:()=>{location.hash=`${u.id}-${TABS[idx+1][0]}`;}},`Keyingisi: ${TABS[idx+1][1]} →`));
+  else if(u.num<UNITS.length)m.append(el("button",{class:"btn next",onclick:()=>{location.hash=`u${u.num+1}-vocab`;}},`Keyingi dars: ${UNITS[u.num].label||(u.num+1)+"-dars"} →`));
+  else m.append(el("button",{class:"btn ghost next",onclick:()=>{location.hash="home";}},"← Barcha darslarga qaytish"));
+  app.append(m,footer());refreshTabs();window.scrollTo(0,0);}
+
+function route(){const h=location.hash.replace("#","");const m=h.match(/^u(\d+)-(vocab|reading|grammar|writing)$/);const u=m&&UNITS[+m[1]-1];if(u)unitPage(u,m[2]);else home();}
+window.addEventListener("hashchange",route);
+route();
+
+</script>
+</body>
+</html>
